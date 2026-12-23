@@ -25,3 +25,16 @@ panic = "abort"
 
 [patch.crates-io]
 bytecount = { path = "bytecount" }
+
+# Size over speed for crates `parse` and default `transform` barely spend time in (class lowering is ~15% slower, `define` ~6%)
+[profile.release.package]
+napi.opt-level = "z"
+num-bigint.opt-level = "z"
+oxc_diagnostics.opt-level = "z"
+oxc_ecmascript.opt-level = "z"
+oxc_isolated_declarations.opt-level = "z"
+oxc_minifier.opt-level = "z"
+oxc_regular_expression.opt-level = "z"
+oxc_transformer.opt-level = "s"
+oxc_transformer_plugins.opt-level = "z"
+oxc_traverse.opt-level = "s"

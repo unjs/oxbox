@@ -47,7 +47,21 @@ run(
   `${root}rust`,
 );
 
-const wasm = readFileSync(`${root}rust/target/wasm32-wasip1-threads/release/oxbox.wasm`);
+const built = `${root}rust/target/wasm32-wasip1-threads/release/oxbox.wasm`;
+const optimized = `${root}rust/target/oxbox.opt.wasm`;
+// `-O1` deflates better than higher levels; features are what rustc emits (never simd)
+const features =
+  "threads bulk-memory bulk-memory-opt mutable-globals nontrapping-float-to-int sign-ext reference-types multivalue extended-const call-indirect-overlong";
+run("node", [
+  `${root}node_modules/binaryen/bin/wasm-opt`,
+  "-O1",
+  "--mvp-features",
+  ...features.split(" ").map((f) => `--enable-${f}`),
+  built,
+  "-o",
+  optimized,
+]);
+const wasm = readFileSync(optimized);
 // deflate-raw: natively decompressible everywhere (node:zlib, DecompressionStream); zopfli is ~5% smaller than zlib -9
 const deflated = execFileSync("cargo", ["run", "--release", "--quiet", "--", "5"], {
   cwd: `${root}scripts/zopfli`,

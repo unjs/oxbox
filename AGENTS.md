@@ -12,8 +12,9 @@ oxbox is a tiny redistribution of OXC (transformer and parser) packaged as a uni
 - `rust/`: `oxbox` cdylib linking oxc's `napi/transform` + `napi/parser` crates from `vendor/oxc` (path deps)
 - `rust/.cargo/config.toml`: replaces `napi build` (target + `EMNAPI_LINK_DIR` from the `emnapi` devDependency), no `simd128` (not supported by every engine, measured within ~1.5%); link args come from `napi-build`
 - `rust/src/futex.rs`: libc futex wait hook, replaces emnapi's prebuilt one (built for the futex ABI of wasi-libc before Rust 1.100)
+- `rust/Cargo.toml`: per-crate `opt-level` favors size for crates cold in `parse` / default `transform` (re-check sizes and `pnpm bench` when oxc gains crates)
 - `rust/bytecount/`: scalar `bytecount::count` patched in for crates.io `bytecount` (used by `oxc_diagnostics`), whose wasm32 code always enables `simd128` per function, which LLVM spreads to the whole module
-- `scripts/vendor.ts`: clones oxc at `crates_v<version>` into `vendor/oxc` (gitignored), builds `rust/` with remapped paths (reproducible), writes `src/_vendor/wasm.ts`
+- `scripts/vendor.ts`: clones oxc at `crates_v<version>` into `vendor/oxc` (gitignored), builds `rust/` with remapped paths (reproducible), runs `wasm-opt -O1` (`binaryen` devDependency, pinned; higher levels compress worse), writes `src/_vendor/wasm.ts`
 - `scripts/zopfli/`: host Rust tool (`zopfli` crate) used by `scripts/vendor.ts` to deflate the wasm (stdin -> stdout)
 - `build.config.ts`: obuild bundle (wasm is inlined via the `_vendor/wasm.ts` import); `napi.ts` + `worker_threads.ts` go to their own chunk (`_chunks/napi.mjs`) since workers import the spawning module (`import.meta.url`)
 - `test/`: compares output against native `oxc-transform` / `oxc-parser`

@@ -32,6 +32,7 @@
     "@oxc-transform/binding-wasm32-wasi": "^0.164.0",
     "@types/node": "latest",
     "@vitest/coverage-v8": "latest",
+    "binaryen": "132.0.0",
     "changelogen": "latest",
     "emnapi": "2.0.0-alpha.6",
     "mitata": "^1.0.34",
