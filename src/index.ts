@@ -117,6 +117,8 @@ export const parse: Binding["parse"] = async (...args) => wrap(await runAsync("p
 
 // The binding returns `program` as JSON plus paths to `BigInt` / `RegExp` literals whose `value` can't be encoded in JSON
 function wrap(result: ParseResult): ParseResult {
+  // Unread fields stay in wasm memory until a finalizer runs: take the largest one now, parse it lazily
+  let json: string | undefined = result.program as unknown as string;
   let program: Program | undefined;
   let module: EcmaScriptModule | undefined;
   let comments: Comment[] | undefined;
@@ -124,7 +126,8 @@ function wrap(result: ParseResult): ParseResult {
   return {
     get program() {
       if (!program) {
-        const { node, fixes } = JSON.parse(result.program as unknown as string);
+        const { node, fixes } = JSON.parse(json!);
+        json = undefined;
         for (const path of fixes as (string | number)[][]) {
           const lit = path.reduce((n, key) => n[key], node);
           if (lit.bigint) lit.value = BigInt(lit.bigint);

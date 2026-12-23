@@ -86,6 +86,14 @@ describe("oxbox", () => {
     );
   });
 
+  it("does not retain unread programs in wasm memory", () => {
+    // ~20 MB of AST JSON per parse: exceeds the 2 GiB wasm memory limit if retained
+    const code = "a;".repeat(150_000);
+    for (let i = 0; i < 120; i++) {
+      expect(oxbox.parseSync("test.js", code).errors.length).toBe(0);
+    }
+  }, 60_000);
+
   it("enums match native binding", () => {
     for (const name of ["Severity", "HelperMode"] as const) {
       expect(Object.getOwnPropertyDescriptors(oxbox[name])).toEqual(
