@@ -28,7 +28,13 @@ import { wasm, wasmAsync } from "./_vendor/wasm.ts";
 
 export type * from "oxc-parser";
 export type * from "oxc-transform";
-export type { __napiBindingTarget, Comment, ErrorLabel, OxcError } from "oxc-transform";
+export type {
+  __napiBindingTarget,
+  Comment,
+  ErrorLabel,
+  OxcError,
+  OxcErrorCode,
+} from "oxc-transform";
 export { oxcVersion } from "./_vendor/wasm.ts";
 
 type Binding = {
@@ -165,11 +171,17 @@ export const ExportImportNameKind = enumOf<_ExportImportNameKind>([
   "All",
   "AllButDefault",
   "None",
+  "Source",
 ]);
 export type ExportImportNameKind = _ExportImportNameKind;
 
 export const ExportLocalNameKind = enumOf<_ExportLocalNameKind>(["Name", "Default", "None"]);
 export type ExportLocalNameKind = _ExportLocalNameKind;
 
-export const ImportNameKind = enumOf<_ImportNameKind>(["Name", "NamespaceObject", "Default"]);
+export const ImportNameKind = enumOf<_ImportNameKind>([
+  "Name",
+  "NamespaceObject",
+  "Default",
+  "Source",
+]);
 export type ImportNameKind = _ImportNameKind;

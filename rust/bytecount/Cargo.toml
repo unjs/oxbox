@@ -3,3 +3,6 @@ name = "bytecount"
 version = "0.6.9"
 edition = "2024"
 publish = false
+
+[features]
+runtime-dispatch-simd = [] # enabled by oxc, no-op here

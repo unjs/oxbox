@@ -6,8 +6,12 @@ packages:
 allowBuilds:
   "@parcel/watcher": false
 blockExoticSubdeps: true
-dedupePeers: true
 ignoreWorkspaceRootCheck: true
+lockfile:
+  format: v13
+overrides: # oxc's wasm bindings pin an emnapi version outside the declared peer range
+  "@napi-rs/wasm-runtime>@emnapi/core:peer": "^1.7.1 || ^2.0.0-alpha.6"
+  "@napi-rs/wasm-runtime>@emnapi/runtime:peer": "^1.7.1 || ^2.0.0-alpha.6"
 trustPolicy: no-downgrade
 trustPolicyExclude:
   - why-is-node-running@3.2.2 # vitest dep, published without provenance

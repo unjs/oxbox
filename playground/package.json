@@ -17,10 +17,10 @@
     "@tailwindcss/vite": "^4.3.5",
     "@types/react": "latest",
     "@types/react-dom": "latest",
-    "@vitejs/plugin-react": "^6.3.0",
-    "nitro": "3.0.261103-rc",
+    "@vitejs/plugin-react": "^6.4.0",
+    "nitro": "3.0.261221-rc",
     "tailwindcss": "^4.3.5",
     "typescript": "latest",
-    "vite": "^8.3.8"
+    "vite": "^8.4.5"
   }
 }
