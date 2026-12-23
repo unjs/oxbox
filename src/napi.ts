@@ -498,13 +498,8 @@ function createHost({ module, memory, tidCounter, poolSize, isMain }: HostOption
     _emnapi_async_work_pool_size: () => poolSize,
     _emnapi_tell_js_uvthreadpool: noop,
     _emnapi_emit_async_thread_ready: noop,
-    _emnapi_worker_ref: noop,
-    _emnapi_unwind: () => {
-      throw "unwind";
-    },
     // Busy-waits instead of `memory.atomic.wait` (disallowed on browser main threads and non-shared memory)
     _emnapi_is_main_browser_thread: () => +(isMain && (isMainBrowserThread || !tidCounter)),
-    _emnapi_is_main_runtime_thread: () => +isMain,
     _emnapi_get_now: () => performance.timeOrigin + performance.now(),
   };
 
@@ -684,9 +679,5 @@ workerThreads.onWorkerData((data) => {
   const host = createHost({ ...options, isMain: false });
   const instance = new WebAssembly.Instance(options.module, host.imports);
   host.init(instance);
-  try {
-    (instance.exports as unknown as WasmExports).wasi_thread_start(tid, arg);
-  } catch (error) {
-    if (error !== "unwind") throw error;
-  }
+  (instance.exports as unknown as WasmExports).wasi_thread_start(tid, arg);
 });
